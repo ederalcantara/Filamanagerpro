@@ -18,7 +18,7 @@ app.secret_key = os.environ.get('SECRET_KEY', 'filamanager-secret-key-2026')
 app.config['UPLOAD_FOLDER'] = 'static/images'
 app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024
 
-DATABASE = 'database.db'
+DATABASE = os.environ.get('DATABASE_URL','database.db)
 DEFAULT_LANG = 'pt'
 DEFAULT_CURRENCY = 'BRL'
 USD_TO_BRL = 5.0  # Taxa de conversão - ajuste conforme mercado
