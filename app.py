@@ -225,8 +225,8 @@ def convert_to_brl(value):
 
 app.jinja_env.globals.update(t=t, format_currency=format_currency, get_lang=get_lang, get_currency=get_currency)
 
-def get_db():
-    conn = sqlite3.connect(DATABASE)
+ def get_db():
+    conn = sqlite3.connect(DATABASE, timeout=30, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     return conn
 
